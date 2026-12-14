@@ -1,4 +1,4 @@
-"""Evaluate the 550-case expert reference and estimate corpus accuracy."""
+"""We evaluate the 550-case expert reference and estimate corpus accuracy."""
 import argparse
 import hashlib
 import json
@@ -83,7 +83,7 @@ def evaluate(data, prediction, system, sample):
     evaluated = data.dropna(subset=[EXPERT, prediction])
     n = len(evaluated)
     n_correct = int(evaluated[EXPERT].eq(evaluated[prediction]).sum())
-    # Wilson score confidence interval.
+    # Statistical test: Wilson score confidence interval.
     z = norm.ppf(0.975)
     p = n_correct / n
     denominator = 1 + z**2 / n
@@ -125,7 +125,7 @@ def run(reference, output_dir):
     metrics.to_csv(output_dir / "validation_metrics.csv", index=False)
     print(metrics.round(3).to_string(index=False))
 
-    # Exact McNemar test on the same 250 cases.
+    # Statistical test: Exact McNemar test on the same 250 cases.
     majority_correct = two_to_one["fast_majority_orientation"].eq(two_to_one[EXPERT])
     slow_correct = two_to_one["slow_orientation"].eq(two_to_one[EXPERT])
     majority_only = int((majority_correct & ~slow_correct).sum())
@@ -149,7 +149,7 @@ def run(reference, output_dir):
               "two_to_one_n": len(two_to_one), "two_to_one_majority_correct": table[1][0],
               "odds_ratio": float(odds_ratio), "exact_two_sided_p": float(fisher_p)}
 
-    # Weight validation accuracy by the final corpus agreement structure.
+    # We weight validation accuracy by the final corpus agreement structure.
     stratum_accuracy = df.assign(correct=df[EXPERT].eq(df["final_orientation"])).groupby(STRATUM)["correct"].mean()
     poststrata = pd.DataFrame({"corpus_n": pd.Series(CORPUS_COUNTS), "accuracy": stratum_accuracy})
     poststrata["weight"] = poststrata["corpus_n"] / poststrata["corpus_n"].sum()
