@@ -10,7 +10,7 @@ import pandas as pd
 from openai import AsyncOpenAI
 
 
-# Load the original prompt and response schema.
+# (load) Original prompt and response schema.
 PROTOCOL_PATH = (
     Path(__file__).resolve().parent
     / "zero_shot_v3_marked.py"
@@ -25,7 +25,7 @@ v2 = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(v2)
 
 
-# Keep the original prompt and schema.
+# (Keep) Original prompt and schema.
 SYSTEM_PROMPT = v2.SYSTEM_PROMPT
 RESPONSE_FORMAT = v2.RESPONSE_FORMAT
 PROMPT_VERSION = "v3_marked_focal_occurrence_compact_retry"
@@ -44,17 +44,7 @@ validate_output_v2 = v2.validate_output
 
 
 def validate_output(parsed):
-    """Validate corpus output while retaining provisional review labels.
-
-    The frozen v2 validator requires orientation=null whenever
-    needs_human_review=True. For full-corpus inference we retain any
-    provisional orientation returned by the model and treat the review
-    flag separately during downstream adjudication.
-
-    All other v2 validation rules remain unchanged.
-    """
-
-    check = dict(parsed)
+       check = dict(parsed)
 
     if (
         check.get("needs_human_review") is True
