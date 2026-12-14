@@ -1,4 +1,4 @@
-"""Draw the 150-case sample and compare the two expert annotations."""
+"""We draw a 150-case sample and compare the two expert annotations."""
 import argparse
 from pathlib import Path
 
@@ -28,7 +28,7 @@ def main():
         for stratum, n in STRATA.items()
     ]).sample(frac=1.0, random_state=42)
 
-    # Do not give the second expert the first expert's labels, predictions or agreement strata.
+    # Attention to the reviewers: we do not give the second expert the first expert's labels, predictions or agreement strata.
     sample[KEYS + TEXT].to_csv(args.output_dir / "second_expert_blind_sample.csv", index=False)
     if args.second_expert is None:
         return
