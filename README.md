@@ -9,7 +9,7 @@ The source dataset contains *22,541* occurrences; we excluded one unresolved Fas
 
 | Directory | Contents |
 |---|---|
-| `context_rebuild/` | Input inventory, target extraction, context construction and dependency parsing. The directory also contains the earlier integrated inference implementation; see its [README](context_rebuild/README.md). |
+| `context_rebuild/` | Input inventory, target extraction, context construction and dependency parsing. The directory also contains the integrated inference implementation; see its [README](context_rebuild/README.md). |
 | `fast_stage/` | Fast prompts, inference, retry of invalid outputs, and model agreement. |
 | `slow_stage/` | Preparation of anonymized candidate orientations and Slow adjudication. |
 | `evaluation/` | Final measurement, expert validation, descriptive statistics, regression models and syntactic analysis. |
