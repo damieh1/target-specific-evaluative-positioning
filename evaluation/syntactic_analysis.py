@@ -12,7 +12,7 @@ import seaborn as sns
 from descriptive_analysis import LABELS, TARGETS, read_measurement
 
 ROLES = ["subject", "passive_subject", "object", "oblique"]
-# Keep the notebook's exact stopword list, including by.
+# Stopword list
 PREDICATE_STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "of", "in", "on", "at", "to", "for", "with",
     "by", "as", "is", "are", "was", "were", "be", "been", "being", "am", "have", "has",
@@ -101,7 +101,7 @@ def run(measurement, parses, output_dir):
     forms = lexical["predicate_lemma"].astype("string").str.lower().str.strip()
     valid = forms.str.contains(r"[a-zA-Z]", regex=True, na=False)
     stopword = forms.isin(PREDICATE_STOPWORDS)
-    # Report exclusions so we can compare this filter with the manuscript's retention count.
+    
     forms[valid & stopword].value_counts().to_csv(output_dir / "excluded_stopwords.csv", header=["n"])
     lexical["predicate_clean"] = forms
     lexical = lexical.loc[valid & ~stopword].copy()
@@ -111,7 +111,7 @@ def run(measurement, parses, output_dir):
     counts = counts.sort_values(groups + ["n", "predicate_clean"], ascending=[True, True, True, False, True])
     counts.to_csv(output_dir / "governing_form_counts.csv", index=False)
     counts.groupby(groups, group_keys=False).head(10).to_csv(output_dir / "top_governing_forms.csv", index=False)
-    # Preserve the rows used to select qualitative examples, locally only.
+    # We preserve the rows used to select qualitative examples, locally only.
     lexical.to_csv(output_dir / "filtered_occurrences.csv", index=False)
     summary = {"predicate_source": predicate_source, "matched_n": len(core), "retained_n": len(lexical),
                "excluded_stopwords_n": int((valid & stopword).sum()), "excluded_nonlexical_n": int((~valid).sum()),
