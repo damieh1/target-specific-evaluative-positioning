@@ -35,16 +35,7 @@ validate_output_v2 = v2.validate_output
 
 
 def validate_output(parsed):
-    """Validate corpus output while retaining provisional review labels.
-
-    The frozen v2 validator requires orientation=null whenever
-    needs_human_review=True. For full-corpus inference we retain any
-    provisional orientation returned by the model and treat the review
-    flag separately during downstream adjudication.
-
-    All other v2 validation rules remain unchanged.
-    """
-
+    
     check = dict(parsed)
 
     if (
