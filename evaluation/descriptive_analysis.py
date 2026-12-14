@@ -1,4 +1,4 @@
-"""Calculate target and outlet distributions, model agreement and monthly positioning."""
+"""We calculate target and outlet distributions, model agreement and monthly positioning."""
 import argparse
 from pathlib import Path
 
@@ -103,7 +103,7 @@ def run(measurement, output_dir):
     fig.savefig(output_dir / "model_misalignment.pdf", bbox_inches="tight")
     plt.close(fig)
 
-    # Recreate the heatmaps from the calculated tables. The supplied notebook lacked these plotting cells.
+    # Visualization: We create the heatmaps from the calculated tables.
     fig, axes = plt.subplots(1, 3, figsize=(15, 6), sharey=True)
     for ax, label in zip(axes, LABELS):
         values = by_outlet.pivot(index="core_family", columns="outlet", values=label)
