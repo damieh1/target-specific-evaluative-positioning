@@ -1,6 +1,7 @@
-"""Compare three Fast-model outputs for the expanded contextual corpus.
-- Retain raw four-way labels and map Mixed to Neutral / Descriptive.
-- Mark a valid null orientation as a Fast abstention; the Slow input script excludes abstentions before adjudicating disagreements.
+"""This script compareares the three Fast-model outputs for the expanded contextual corpus.
+- We retain raw four-way labels and map Mixed to Neutral / Descriptive.
+- We mark a valid null orientation as a Fast abstention; 
+- The Slow input script excludes abstentions before adjudicating disagreements.
 """
 
 from __future__ import annotations
